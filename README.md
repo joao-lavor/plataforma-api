@@ -317,4 +317,4 @@ dotnet test
 ## Autor
 
 **João Lavor**
-[GitHub](https://github.com/joao-lavor) · [joaolavor.dev@gmail.com](mailto:joaolavor.dev@gmail.com)
+[GitHub](https://github.com/joao-lavor) · [LinkedIn](https://www.linkedin.com/in/joao-lavor) · [joaolavor.dev@gmail.com](mailto:joaolavor.dev@gmail.com)
