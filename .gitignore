@@ -1,0 +1,92 @@
+# ============================================================
+# .NET / ASP.NET Core
+# ============================================================
+
+## Build output
+bin/
+obj/
+
+## NuGet packages
+*.nupkg
+*.snupkg
+.nuget/
+
+## User-specific Visual Studio files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+## Visual Studio Code
+.vscode/
+!.vscode/extensions.json
+
+## Rider / JetBrains
+.idea/
+*.sln.iml
+
+## Test results and coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+*.trx
+
+## Publish output
+publish/
+**/publish/
+
+## Entity Framework migrations (if added later)
+# Migrations/
+
+# ============================================================
+# SECURITY — Credentials and secrets — NEVER commit these
+# ============================================================
+
+## Main settings file containing real credentials
+appsettings.json
+
+## Environment-specific settings
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+
+## .env files
+.env
+.env.*
+!.env.example
+
+## Any file that might store secrets
+secrets.json
+local.settings.json
+
+# ============================================================
+# OS generated files
+# ============================================================
+
+## macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+## Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+## Linux
+*~
+
+# ============================================================
+# Logs and temp files
+# ============================================================
+
+*.log
+*.tmp
+*.temp
+*.cache

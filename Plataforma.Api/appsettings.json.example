@@ -1,0 +1,15 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "minhaConexao": "Server=localhost;Database=plataforma;Uid=SEU_USUARIO;Pwd=SUA_SENHA;"
+  },
+  "ApiBrasil": {
+    "url": "https://brasilapi.com.br/"
+  },
+  "AllowedHosts": "*"
+}

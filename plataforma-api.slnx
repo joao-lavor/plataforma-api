@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Items/">
+    <File Path="ScriptDataBase.sql" />
+  </Folder>
+  <Project Path="Plataforma.Api/Plataforma.Api.csproj" />
+  <Project Path="Plataforma.Core/Plataforma.Core.csproj" />
+  <Project Path="Plataforma.Tests/Plataforma.Tests.csproj" Id="258e8c78-b933-491f-b317-a1e348c9582b" />
+</Solution>
