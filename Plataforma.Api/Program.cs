@@ -1,7 +1,10 @@
 ﻿
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using Plataforma.Api.Authentication;
 using Plataforma.Api.Installers;
+using System.Text;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,8 +16,17 @@ services.AddServices()
         .AddSwagger();
 
 services.AddControllers();
-services.AddAuthentication("Basic")
-    .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("Basic", null);
+services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["Jwt:SecretKey"])),
+            ValidateIssuer = false,
+            ValidateAudience = false
+        };
+    });
 services.AddEndpointsApiExplorer();
 
 var app = builder.Build();
