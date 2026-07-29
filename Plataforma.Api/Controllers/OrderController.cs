@@ -1,10 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Plataforma.Core.DTO.Order;
 using Plataforma.Core.Interfaces.Order;
 
 namespace Plataforma.Api.Controllers
 {
-
+    [Authorize]
     [Route("v1/[Controller]")]
     [ApiController]
     public class OrderController : ControllerBase

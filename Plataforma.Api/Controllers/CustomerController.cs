@@ -39,7 +39,7 @@ namespace Plataforma.Api.Controllers
 
             return Ok(_result);
         }
-
+        
         [HttpPost("create")]
         public async Task<IActionResult> PostCustomer([FromBody] CustomerPostRequest customer)
         {

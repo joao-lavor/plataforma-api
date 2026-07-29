@@ -1,7 +1,9 @@
-﻿using Plataforma.Core.Infra.Data.Interfaces.ApiClient;
+﻿using Plataforma.Core.Infra.Data.Interfaces.Account;
+using Plataforma.Core.Infra.Data.Interfaces.ApiClient;
 using Plataforma.Core.Infra.Data.Interfaces.Customer;
 using Plataforma.Core.Infra.Data.Interfaces.Order;
 using Plataforma.Core.Infra.Data.Interfaces.Product;
+using Plataforma.Core.Infra.Data.Repositories.Account;
 using Plataforma.Core.Infra.Data.Repositories.ApiClient;
 using Plataforma.Core.Infra.Data.Repositories.Customer;
 using Plataforma.Core.Infra.Data.Repositories.Order;
@@ -20,6 +22,7 @@ namespace Plataforma.Api.Installers
             services.AddScoped<IOrderRepository, OrderRepository>();
             services.AddScoped<IOrderItemRepository, OrderItemRepository>();
             services.AddScoped<IApiClientRepository, ApiClientRepository>();
+            services.AddScoped<IAccountRepository, AccountRepository>();
             return services;
         }
     }

@@ -1,7 +1,7 @@
-﻿
-using Microsoft.AspNetCore.Authentication;
-using Plataforma.Api.Authentication;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using Plataforma.Api.Installers;
+using System.Text;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,8 +13,24 @@ services.AddServices()
         .AddSwagger();
 
 services.AddControllers();
-services.AddAuthentication("Basic")
-    .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("Basic", null);
+services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["Jwt:SecretKey"])),
+            ValidateIssuer = false,
+            ValidateAudience = false,
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.Zero
+        };
+
+        options.Events = new JwtBearerEvents
+        {
+            OnTokenValidated = JwtEvents.ValidateActiveAccount
+        };
+    });
 services.AddEndpointsApiExplorer();
 
 var app = builder.Build();
@@ -22,14 +38,6 @@ app.SwaggerConfiguration();
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
-
-/*if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}*/
-
-
 
 app.MapControllers();
 await app.RunAsync();
