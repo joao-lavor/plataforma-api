@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Plataforma.Core.DTO.Customer;
 using Plataforma.Core.DTO.Product;
@@ -6,7 +7,7 @@ using Plataforma.Core.Interfaces.Product;
 
 namespace Plataforma.Api.Controllers
 {
-
+    [Authorize]
     [Route("v1/[Controller]")]
     [ApiController]
     public class ProductController : ControllerBase
